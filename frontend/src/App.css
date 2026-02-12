@@ -1,0 +1,46 @@
+.App {
+  text-align: center;
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+h1 {
+  margin-bottom: 0.5em;
+}
+
+.status {
+  font-size: 0.8em;
+  margin-bottom: 1em;
+}
+
+.connected {
+  color: #4caf50;
+}
+
+.loading {
+  color: #ff9800;
+}
+
+.error {
+  color: #f44336;
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.item-list li {
+  margin: 0.5em 0;
+  font-size: 0.9em;
+}
