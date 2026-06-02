@@ -1,0 +1,20 @@
+{
+  "name": "wedding-moodboard",
+  "version": "1.0.0",
+  "description": "웨딩 무드보드 웹 애플리케이션 - 예비 부부를 위한 레퍼런스 이미지 통합 관리 및 전문 공유 도구",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.0.0"
+  }
+}
