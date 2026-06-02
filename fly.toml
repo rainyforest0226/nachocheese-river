@@ -1,0 +1,28 @@
+# Fly.io 배포 설정 — 웨딩 무드보드
+# app 이름은 전역에서 유일해야 합니다. `fly launch` 실행 시 자동으로 채워지거나,
+# 아래 값을 직접 고유한 이름으로 바꿔도 됩니다.
+app = "wedding-moodboard"
+primary_region = "nrt" # 도쿄 — 한국에서 가장 가까운 리전
+
+[build]
+
+[env]
+  PORT = "3000"
+  DATA_DIR = "/data/store"
+  UPLOAD_DIR = "/data/uploads"
+
+# 영구 볼륨: 이미지 업로드와 JSON 데이터가 재시작/재배포 후에도 보존됩니다.
+[[mounts]]
+  source = "moodboard_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0 # 유휴 시 정지하여 비용 절감 (요청 오면 자동 기동)
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

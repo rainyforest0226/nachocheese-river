@@ -17,7 +17,8 @@ const db = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
+// 업로드 위치도 환경변수로 재정의 가능 (예: Fly.io 영구 볼륨 /data/uploads)
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 // ---- 업로드 설정 (최대 10MB, 이미지 형식만) ----
@@ -387,7 +388,7 @@ async function seedAdmin() {
 }
 
 seedAdmin().then(() => {
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`웨딩 무드보드 서버 실행: http://localhost:${PORT}`);
   });
 });
